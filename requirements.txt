@@ -1,0 +1,6 @@
+# Python 3.13.14. Blender ships bpy, mathutils and its own copy of NumPy.
+numpy==2.3.5
+scipy==1.18.0
+opencv-contrib-python==4.10.0.84
+opencolorio==2.6.0
+Pillow==12.2.0

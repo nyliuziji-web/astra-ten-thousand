@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob: file:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>听片室　·　我，及我的一万种可能</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="p-play" viewBox="0 0 24 24"><path d="M6 3.7 Q6 2 7.6 3L21 11 Q22.5 12 21 13 L7.6 21 Q6 22 6 20.3Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="p-pause" viewBox="0 0 24 24"><path stroke-width="4.4" stroke-linecap="butt" d="M7 3.5V20.5M17 3.5V20.5"/></symbol>
+ <symbol id="p-back" viewBox="0 0 24 24"><path d="M5 5V19M19 4L8 12L19 20Z"/></symbol>
+ <symbol id="p-frame" viewBox="0 0 24 24"><path d="M4.5 4V20M19 6L10 12L19 18"/></symbol>
+ <symbol id="p-closed" viewBox="0 0 24 24"><path d="M3.8 13.8V9Q3.8 6 7 6H19M16 2.7 19.5 6 16 9.25M20.2 10.2V15Q20.2 18 17 18H5M8 14.75 4.5 18 8 21.3"/></symbol>
+ <symbol id="p-speaker" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q19.6 12 16 16M19 5Q25 12 19 19"/></symbol>
+ <symbol id="p-silent" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2ZM16 9L22 15M16 15L22 9"/></symbol>
+ <symbol id="p-full" viewBox="0 0 24 24"><path d="M3 9V4H9M15 4H21V9M3 15V20H9M15 20H21V15"/></symbol>
+ <symbol id="p-normal" viewBox="0 0 24 24"><path d="M9 4V9H3M15 4V9H21M3 15H9V20M21 15H15V20"/></symbol>
+ <symbol id="p-takes" viewBox="0 0 24 24"><path d="M2 4H10.25V10H2ZM13.75 4H22V10H13.75ZM2 14H10.25V20H2ZM13.75 14H22V20H13.75Z"/></symbol>
+ <symbol id="p-mix" viewBox="0 0 24 24"><path d="M4 3V11M4 18V21M12 3V6M12 13V21M20 3V13M20 20V21"/><path d="M1.6 11H6.4V16H1.6ZM9.6 6H14.4V11H9.6ZM17.6 13H22.4V18H17.6Z"/></symbol>
+ <symbol id="p-reset" viewBox="0 0 24 24"><path d="M4 4V10H10M4 10A8.4 8.4 0 1 1 5 16"/></symbol>
+ <symbol id="p-close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+ <symbol id="p-drop" viewBox="0 0 24 24"><path d="M5 8L12 15L19 8"/></symbol>
+ <symbol id="p-open" viewBox="0 0 24 24"><path d="M2 18V5H9L12 8H20V11M2 19L5 11H22L19 19Z"/></symbol>
+ <symbol id="p-link" viewBox="0 0 24 24"><path d="M6 18L18 6M7 6H18V17"/></symbol>
+</defs></svg>
+<main id="desk" tabindex="-1">
+<header>
+  <div class="sigil" aria-hidden="true"><i></i></div>
+  <b>ASTRA</b><h1>听片室</h1>
+  <nav>
+    <a href="离席.html" title="片外的「我」" class="aside">离席<svg><use href="#p-link"/></svg></a>
+    <a href="地雨与合奏.html" class="aside">地雨与合奏<svg><use href="#p-link"/></svg></a>
+    <button id="choose" title="选择同一部影片的本地文件"><svg><use href="#p-open"/></svg><span id="fmt">HD</span><svg class="tiny"><use href="#p-drop"/></svg></button>
+    <button id="help">听法</button>
+  </nav>
+</header>
+<div id="theatre">
+  <div id="aperture">
+    <video id="film" playsinline preload="metadata" aria-label="我，及我的一万种可能"></video>
+    <div id="poster" aria-hidden="true"><img alt="" id="broad" src="@@JACKET@@"><img alt="" id="slim" src="@@UPRIGHT@@"></div>
+    <button id="debut" title="从头播放" aria-label="播放影片"><svg><use href="#p-play"/></svg><span>放 映</span></button>
+    <div id="missing" hidden><strong>选择《我，及我的一万种可能》</strong>
+      <p id="reason"></p><button id="locate"><svg><use href="#p-open"/></svg>选择本地影片</button></div>
+    <span id="message" role="status" aria-live="polite"></span>
+  </div>
+  <div id="nudge" hidden>
+    <button id="stepBack"><svg><use href="#p-frame"/></svg>上一格</button>
+    <button id="stepAhead">下一格<svg class="flip"><use href="#p-frame"/></svg></button>
+  </div>
+</div>
+<footer>
+<div id="strip" class="wave" role="slider" aria-label="影片位置" tabindex="0">
+  <canvas></canvas><i class="needle"></i><span id="hint"></span>
+</div>
+<div id="buttons">
+  <button id="prev" title="上一镜头 · Shift + ←" aria-label="上一镜头"><svg><use href="#p-back"/></svg></button>
+  <button id="run" title="播放 · 空格" aria-label="播放"><svg><use href="#p-play"/></svg></button>
+  <button id="next" title="下一镜头 · Shift + →" aria-label="下一镜头"><svg class="flip"><use href="#p-back"/></svg></button>
+  <div id="code"><button id="pickTime" title="选一格 · G" aria-haspopup="dialog"><time id="now">00:00<span>.00</span></time></button><span class="end"> / 03:38</span></div>
+  <div id="picker">
+    <button id="takes" title="全部镜头 · C"><svg><use href="#p-takes"/></svg><span id="shot"></span><svg class="tiny"><use href="#p-drop"/></svg></button>
+  </div>
+  <button id="left" title="上一帧 · ←" aria-label="上一帧"><svg><use href="#p-frame"/></svg></button>
+  <button id="right" title="下一帧 · →" aria-label="下一帧"><svg class="flip"><use href="#p-frame"/></svg></button>
+  <button id="loop" title="只循环这一镜 · L" aria-label="单镜循环" aria-pressed="false"><svg><use href="#p-closed"/></svg></button>
+  <div id="loud">
+    <button id="mute" aria-label="静音" title="静音 · M"><svg><use href="#p-speaker"/></svg></button>
+    <input type="range" min="0" max="100" value="90" id="volume" aria-label="播放音量">
+  </div>
+  <button id="stems" aria-controls="mixer" aria-expanded="false" title="打开或收起调音台 · T"><svg><use href="#p-mix"/></svg><span>分轨</span></button>
+  <button id="expand" title="全屏 · F" aria-label="全屏"><svg><use href="#p-full"/></svg></button>
+</div>
+<section id="mixer" hidden>
+  <div id="select">
+    <button id="main" aria-pressed="true">影片原声</button>
+    <button id="separate" aria-pressed="false">分轨混音</button>
+    <span class="space"></span>
+    <span id="legend">点轨名独听</span>
+    <button id="clear" title="复原推子，恢复所有分轨"><svg><use href="#p-reset"/></svg>复原</button>
+  </div>
+  <div id="reels"></div>
+  <div id="presets"><small>选听</small><button data-cue="0">雨停以后<em>01:56</em></button><button data-cue="1">四只钟<em>02:51</em></button><button data-cue="2">六只脚<em>03:14</em></button></div>
+</section>
+</footer>
+<input id="file" type="file" accept="video/mp4,.mp4" hidden>
+<dialog id="gallery">
+<div class="cap"><h2>三十四镜</h2><button class="dismiss" aria-label="关闭"><svg><use href="#p-close"/></svg></button></div>
+<div id="list"></div></dialog>
+<dialog id="locator" aria-labelledby="locName">
+  <div class="cap"><h2 id="locName">选一格</h2><button class="dismiss" aria-label="关闭"><svg><use href="#p-close"/></svg></button></div>
+  <form id="goFrame" autocomplete="off">
+    <label for="mark">分　秒　格　<span>每秒 24 格</span></label>
+    <div id="lineTime">
+      <input id="mark" type="text" maxlength="8" inputmode="numeric" autocapitalize="none" spellcheck="false" aria-describedby="marked" autofocus>
+      <button type="submit" id="land">转到这格</button>
+    </div>
+    <output id="marked" for="mark"></output>
+    <details id="remake">
+      <summary>用源码重拍一张 4K 剧照</summary>
+      <p>在配置好环境的源码目录运行下方命令，照片会保存在 <code>Astra-frames/film/frames</code>。初次拍摄水面或群飞需要先计算运动。</p>
+      <textarea id="command" aria-label="重拍命令" rows="2" spellcheck="false" readonly></textarea>
+      <p>点命令选中全文。要保留银幕上的诗句，在末尾加空格和 <code>--captions</code>。</p>
+    </details>
+  </form>
+</dialog>
+<dialog id="book">
+<div class="cap"><h2>听片室</h2><button class="dismiss" aria-label="关闭"><svg><use href="#p-close"/></svg></button></div>
+<article>
+  <p class="preface">把乐队请出门，留一把空椅子。坐下来，听听花在做什么。</p>
+  <p>第一次看，点海报让它从头放完。再来看时，试试下面三处。每一个入口都会替你摆好推子。</p>
+  <div id="invites">
+    <button data-cue="0"><time>01:56</time><span>雨停以后</span>雨点退下去，花还记得下一拍。</button>
+    <button data-cue="1"><time>02:51</time><span>四只钟</span>听一只钟跑到其余三只前面。</button>
+    <button data-cue="2"><time>03:14</time><span>六只脚</span>一只小虫把重量交给了一滴水。</button>
+  </div>
+  <p>调音台上，点轨名可单听，再点一次退出。小喇叭只关掉一轨。拖动波形定位，双击推子归位。收起调音台会保留设置。点「影片原声」可随时听回整片。</p>
+  <p>点时码或按 G，按分、秒、格定位，也能取到重拍命令。每秒 24 格。用左右方向键逐格查看，加 Shift 切镜头。按空格播放或暂停，C 选镜，L 循环当前镜，T 调音，M 静音，F 全屏。</p>
+  <p class="fine">同目录自动读取 HD 版。也可打开这部影片的 4K 或净版，播放能力取决于浏览器。分轨从本页载入，首次开启需稍等。文件只在本机读取。这里的分轨供试听，剪辑请用项目内的 WAV。</p>
+  <p class="outlinks"><a href="离席.html">离席 ↗</a>　<a href="地雨与合奏.html">地雨与合奏 ↗</a></p>
+</article></dialog>
+</main>
+<script>const CONTACTS=@@STILLS@@, VOICES=@@VOICE@@, MOVIE='@@MOVIE@@', SR=@@RATE@@, DURATION=@@LENGTH@@, FPS=@@FPS@@;</script>
+@@TAPE@@
+<script>@@SCRIPT@@</script>
+</body>
+</html>

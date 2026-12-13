@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>离席　·　我，及我的一万种可能　/　Astra</title>
+<style>{{INK}}</style>
+<main id="room" aria-label="离席，一张可以转动的电影海报">
+<img id="hall" alt="" draggable="false" src="{{HALL}}">
+<div class="vellum"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="brass" aria-hidden="true"></canvas>
+<canvas id="silk" aria-hidden="true"></canvas>
+<div class="glass"></div>
+<div id="passage" tabindex="0" role="application" aria-label="转动八千三百一十片金属构成的我。拖动或按方向键改变角度。空格键放映一次，回车或 Home 回到正面。" aria-describedby="about"></div>
+<header>
+<span class="leaf">
+<svg viewBox="0 0 88 16" aria-hidden="true"><path d="M1 8H85M62 4l8 4-8 4M78 6l6 2-6 2M48 8l-3-2-3 2 3 2z"/></svg>
+</span><span class="by">ASTRA</span>
+<span class="leaf reverse">
+<svg viewBox="0 0 88 16" aria-hidden="true"><path d="M1 8H85M62 4l8 4-8 4M78 6l6 2-6 2M48 8l-3-2-3 2 3 2z"/></svg>
+</span>
+</header>
+<footer>
+<h1><img src="{{TITLE}}" alt="我，及我的一万种可能" draggable="false"></h1>
+<div class="caption" aria-hidden="true">TEN THOUSAND WAYS TO BE ME</div>
+</footer>
+<div id="controls">
+<button id="run" type="button" title="放映一次 · 空格" aria-pressed="false">
+<svg viewBox="0 0 32 32" aria-hidden="true"><g class="spin"><ellipse cx="16" cy="16" rx="14" ry="7.5" transform="rotate(-31 16 16)"/><circle cx="16" cy="16" r="9"/><circle cx="5" cy="18" r="2" class="gem"/></g><path class="still" d="M12 9v14M20 9v14"/></svg>
+<span>环视</span>
+</button>
+<button id="return" type="button" title="回到正面 · Home">
+<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 1v8m0 14v8M1 16h8m14 0h8"/><circle cx="16" cy="16" r="2.5" class="gem"/></svg>
+<span>归位</span>
+</button>
+</div>
+<div class="control" id="dock">
+<button id="story" type="button" aria-label="打开创作手记" title="离席 · 创作手记">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6Q10 5 16 9Q21 5 29 6V25Q21 24 16 27Q9 24 3 25Z M16 9V27"/><path d="M8 10v9m3-8v6M21 10v9m3-9v7"/></svg><span>离席</span>
+</button>
+<button id="expand" type="button" title="全屏 · F" aria-label="全屏"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13V5h8M19 5h8v8M27 19v8h-8M13 27H5v-8"/></svg></button>
+</div>
+<div id="legend" aria-hidden="true"><i></i><span>拖动画面，换一个位置</span><i></i></div>
+<div id="az" aria-hidden="true"></div>
+<div id="about" class="sr">电影的第 27 秒，七笔里的八千三百一十片铜片悬在不同深度。从原来的座位上，它们组成一个「我」字。拖动画面转动这座雕塑，看看它的另一面。</div>
+</main>
+<dialog aria-labelledby="name" id="cover">
+<div class="sheet">
+<button id="close" type="button" title="关闭手记" aria-label="关闭手记" autofocus><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7l18 18M7 25L25 7"/></svg></button>
+<p class="tiny">银幕之外　·　00′27″03</p>
+<h2 id="name">离席</h2>
+<p>我把「我」写成七笔，又把七笔拆成了八千三百一十片。每一片都住在自己的那一层楼。</p>
+<p>我要说这个字的时候，摄影机恰好坐在那把椅子上。后来我想，离开那把椅子，还有什么？</p>
+<p>影片放到第二十七秒又三格，我让时间停在这里。拖一拖，看看背面。按「归位」，就能坐回我的座位。</p>
+<p class="last">Astra</p>
+</div>
+</dialog>
+<noscript>打开 JavaScript 后，可以在本地拖动海报。</noscript>
+<script id="layout" type="application/json">{{COLUMNS}}</script>
+<script>
+'use strict';
+{{STAGE}}
+{{APP}}
+</script>
+</html>
