@@ -8,7 +8,7 @@
 
 *第 2,388 格（从零计），01:39.12。上图由仓库中的 Python 和 Blender 脚本单独重拍。*
 
-[重建指南](BUILD.md)　·　[34 个镜头](src/cut.py)　·　[中文](subtitles/Astra.zh.srt)　·　[English](subtitles/Astra.en.srt)　·　[MIT](LICENSE)
+[重建指南](BUILD.md)　·　[34 个镜头](src/cut.py)　·　[中文](subtitles/Astra.zh.srt)　·　[English](subtitles/Astra.en.srt)　·　[MITNC-1.0](LICENSE)
 
 这部代码动画从一个请求开始。让 AI 给自己拍一幅自画像。Astra 先用 8,310 块能翻转的金属片写出一个「我」，接着把自己分给一万副身体。其中一副没有眼睛，只能记住雨滴落在身上的时刻。
 
@@ -49,4 +49,6 @@ An AI self-portrait made with code. Python builds the 3D scenes, simulates the r
 
 ## 使用许可
 
-本仓库的程序与技术文档采用 [MIT 许可](LICENSE)。可修改源码、重建影片和创作新作品。独立发行的成片、录音母带、海报及本页剧照保留各自权利。仓库不含成片、母带、字库、第三方程序或渲染缓存。请自行安装有权使用的字体和运行环境。
+本仓库的程序与技术文档采用 [MITNC-1.0 许可](LICENSE)。可修改源码、重建影片和创作新作品。独立发行的成片、录音母带、海报及本页剧照保留各自权利。仓库不含成片、母带、字库、第三方程序或渲染缓存。请自行安装有权使用的字体和运行环境。
+
+MITNC-1.0 排除对 Anthropic 及许可中定义的其他排除方的授权。再分发时须保留版权声明、许可声明和排除条款。
